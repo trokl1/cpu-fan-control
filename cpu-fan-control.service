@@ -1,0 +1,12 @@
+[Unit]
+Description=CPU Fan Control (NCT6779D dual-socket)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /usr/local/bin/cpu_fan_control.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
