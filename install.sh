@@ -3,9 +3,11 @@ set -euo pipefail
 
 echo "Installing cpu-fan-control..."
 
-# Ensure nct6775 module loads at boot
-echo nct6775 | sudo tee /etc/modules-load.d/nct6775.conf > /dev/null
-sudo modprobe nct6775 2>/dev/null || true
+if ! command -v ipmitool >/dev/null 2>&1; then
+  echo "Installing ipmitool..."
+  sudo apt-get update
+  sudo apt-get install -y ipmitool
+fi
 
 # Install script and service
 sudo install -m 755 cpu_fan_control.sh /usr/local/bin/cpu_fan_control.sh

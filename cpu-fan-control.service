@@ -1,5 +1,5 @@
 [Unit]
-Description=CPU Fan Control (NCT6779D dual-socket)
+Description=CPU Fan Control (HUANANZHI X10X99-16D IPMI)
 After=multi-user.target
 
 [Service]
